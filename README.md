@@ -12,6 +12,14 @@ python3 -m http.server 4173
 
 Then visit `http://localhost:4173`.
 
+## Validate
+
+Run the dependency-free static validator:
+
+```bash
+python3 scripts/validate_static.py
+```
+
 ## What it tracks
 
 - Body / Energy habits, including gym, water, Walk Milo, steps, protein, calories, sleep, and morning weight
