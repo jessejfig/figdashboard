@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily CEO Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="avatar">JF</div>
+          <div>
+            <p class="eyebrow">Optimization OS</p>
+            <h1>Daily CEO Dashboard</h1>
+            <p class="muted">Body, content, money, and needle movers in one command center.</p>
+          </div>
+        </div>
+
+        <nav class="nav-card" aria-label="Dashboard sections">
+          <a href="#today">Today</a>
+          <a href="#body-energy">Body / Energy</a>
+          <a href="#content">Content / Visibility</a>
+          <a href="#business">Business</a>
+          <a href="#money">Money</a>
+          <a href="#weekly-review">Weekly Review</a>
+        </nav>
+
+        <section class="panel sidebar-panel">
+          <p class="eyebrow">Selected date</p>
+          <input class="date-input" id="active-date" type="date" />
+          <div class="button-row">
+            <button class="ghost-button" id="today-button" type="button">Today</button>
+            <button class="danger-button" id="reset-day-button" type="button">Reset day</button>
+          </div>
+        </section>
+
+        <section class="panel sidebar-panel">
+          <p class="eyebrow">Data</p>
+          <div class="button-row stacked">
+            <button class="ghost-button" id="export-button" type="button">Export JSON</button>
+            <label class="ghost-button import-label" for="import-input">Import JSON</label>
+            <input id="import-input" type="file" accept="application/json" hidden />
+          </div>
+        </section>
+      </aside>
+
+      <main class="dashboard">
+        <header class="hero panel">
+          <div>
+            <p class="eyebrow">Mission control</p>
+            <h2>Win the day, stack the week.</h2>
+            <p class="hero-copy">
+              Track the actions that feed energy, visibility, growth, and control. Your CEO score
+              updates automatically as you check off the day.
+            </p>
+          </div>
+          <div class="score-orb" aria-live="polite">
+            <span id="hero-score">0.0</span>
+            <small>/ 10 CEO Score</small>
+          </div>
+        </header>
+
+        <section class="kpi-grid" aria-label="Daily summary metrics">
+          <article class="metric-card hot">
+            <p>Daily revenue</p>
+            <strong id="kpi-revenue">$0</strong>
+            <span id="kpi-weekly-revenue">$0 this week</span>
+          </article>
+          <article class="metric-card">
+            <p>Gym tracker</p>
+            <strong id="kpi-gym">0/4</strong>
+            <span id="kpi-gym-copy">0 sessions this week</span>
+          </article>
+          <article class="metric-card">
+            <p>Steps progress</p>
+            <strong id="kpi-steps">0%</strong>
+            <span id="kpi-steps-copy">0 / 10,000 today</span>
+          </article>
+          <article class="metric-card purple">
+            <p>Creator outreach</p>
+            <strong id="kpi-creator">0</strong>
+            <span id="kpi-creator-copy">Goal 10-25 today</span>
+          </article>
+        </section>
+
+        <section class="grid-two" id="today">
+          <article class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h3>Today's checklist</h3>
+              </div>
+              <span class="pill" id="today-completion">0% complete</span>
+            </div>
+            <div class="checklist" id="today-checklist"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Daily CEO Score</p>
+                <h3>Score out of 10</h3>
+              </div>
+              <span class="pill bright" id="score-label">0.0 / 10</span>
+            </div>
+            <div class="score-breakdown" id="score-breakdown"></div>
+            <label class="task-row mindset-row">
+              <input id="mindset-clarity" type="checkbox" />
+              <span>
+                <strong>Mindset / clarity completed</strong>
+                <small>Journal, plan, meditate, or clear your head.</small>
+              </span>
+            </label>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Weekly progress</p>
+              <h3>Bars and streaks</h3>
+            </div>
+            <span class="pill" id="week-label">This week</span>
+          </div>
+          <div class="progress-grid" id="weekly-progress"></div>
+          <div class="streak-grid" id="streaks"></div>
+        </section>
+
+        <section class="panel" id="body-energy">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Category 1</p>
+              <h3>Body / Energy</h3>
+            </div>
+            <span class="pill">Gym goal 4x/week</span>
+          </div>
+          <div class="task-grid" id="body-tasks"></div>
+        </section>
+
+        <section class="panel" id="content">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Category 2</p>
+              <h3>Content / Visibility</h3>
+            </div>
+            <span class="pill">Track posts by brand</span>
+          </div>
+          <div class="brand-grid" id="content-brands"></div>
+        </section>
+
+        <section class="panel" id="business">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Category 3</p>
+              <h3>Business Needle Movers</h3>
+            </div>
+            <span class="pill bright">Matters most</span>
+          </div>
+          <div class="task-grid" id="business-tasks"></div>
+        </section>
+
+        <section class="panel" id="money">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Category 4</p>
+              <h3>Money / CEO Control</h3>
+            </div>
+            <span class="pill">Revenue + admin</span>
+          </div>
+          <div class="task-grid" id="money-tasks"></div>
+        </section>
+
+        <section class="panel" id="brand-tracker">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Visibility scoreboard</p>
+              <h3>Brand posting tracker</h3>
+            </div>
+            <span class="pill" id="posting-total">0 posts this week</span>
+          </div>
+          <div class="brand-score-grid" id="brand-scoreboard"></div>
+        </section>
+
+        <section class="panel" id="weekly-review">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Weekly Review</p>
+              <h3>What happened this week?</h3>
+            </div>
+            <span class="pill">Auto totals + reflection</span>
+          </div>
+          <div class="review-grid" id="weekly-review-metrics"></div>
+          <div class="reflection-grid">
+            <label>
+              <span>What moved the needle?</span>
+              <textarea id="moved-needle" rows="5" placeholder="Actions, offers, posts, calls, decisions..."></textarea>
+            </label>
+            <label>
+              <span>What wasted time?</span>
+              <textarea id="wasted-time" rows="5" placeholder="Distractions, low leverage tasks, patterns to remove..."></textarea>
+            </label>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="checkbox-template">
+      <label class="task-row">
+        <input type="checkbox" />
+        <span>
+          <strong></strong>
+          <small></small>
+        </span>
+      </label>
+    </template>
+
+    <template id="number-template">
+      <label class="input-row">
+        <span>
+          <strong></strong>
+          <small></small>
+        </span>
+        <input inputmode="decimal" />
+      </label>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

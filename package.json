@@ -1,0 +1,10 @@
+{
+  "name": "figdashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dark neon daily CEO dashboard for tracking body, content, business, and money goals.",
+  "scripts": {
+    "validate": "node --check app.js",
+    "serve": "python3 -m http.server 4173"
+  }
+}
